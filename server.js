@@ -7,7 +7,7 @@ const PORT = 3000;
 
 // Hardcode your MongoDB connection string here.
 // Replace `<your-mongodb-uri>` and `<your-database-name>`
-const MONGO_URI = 'mongodb://localhost:27017/yourDatabaseName';
+const MONGO_URI = 'mongodb://localhost:27017/simpleDB';
 
 // Connect to MongoDB
 mongoose.connect(MONGO_URI)
@@ -20,14 +20,14 @@ app.get('/api/product-names', async (req, res) => {
     // The .select('name -_id') method retrieves only the 'name' field
     // and explicitly excludes the default '_id' field.
     const products = await Product.find({}).select('name -_id');
-    const productD = await Product.find({}).select('details -_id');
+    // const productD = await Product.find({}).select('details -_id');
 
     // Extract the names into a simple array
     const productNames = products.map(product => product.name);
-    const productDetails = productD.map(product => product.details);
+    // const productDetails = productD.map(product => product.details);
 
 
-    res.status(200).json([productNames, productDetails]);
+    res.status(200).json([productNames]);
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
